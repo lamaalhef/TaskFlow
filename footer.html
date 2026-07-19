@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow Footer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      color: #e2e8f0;
+      padding: 55px 25px 20px;
+      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.12);
+      border-top: 4px solid #8b5cf6;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 35px;
+      align-items: start;
+    }
+
+    .footer-brand h2 {
+      font-size: 30px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .footer-brand h2 span {
+      color: #a78bfa;
+    }
+
+    .footer-brand p {
+      color: #cbd5e1;
+      line-height: 1.9;
+      font-size: 15px;
+      max-width: 320px;
+    }
+
+    .footer-section h3 {
+      font-size: 18px;
+      margin-bottom: 18px;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .footer-section h3::after {
+      content: "";
+      display: block;
+      width: 45px;
+      height: 3px;
+      background: #a78bfa;
+      margin-top: 8px;
+      border-radius: 4px;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+
+    .footer-section ul li a {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-section ul li a:hover {
+      color: #a78bfa;
+      padding-right: 6px;
+    }
+
+    .contact-info li {
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .social-links a {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: #8b5cf6;
+      transform: translateY(-4px);
+    }
+
+    .footer-bottom {
+      margin-top: 35px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.8;
+    }
+
+    .footer-bottom span {
+      color: #a78bfa;
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      footer {
+        text-align: center;
+      }
+
+      .footer-brand p {
+        margin: auto;
+      }
+
+      .footer-section h3::after {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      .footer-section ul li a:hover {
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2>Task<span>Flow</span></h2>
+        <p>
+          منصة ذكية لإدارة المهام وتنظيم سير العمل، تساعدك على متابعة الأولويات
+          اليومية، زيادة الإنتاجية، والتعاون بسهولة داخل فريقك.
+        </p>
+      </div>
+
+      <div class="footer-section">
+        <h3>روابط سريعة</h3>
+        <ul>
+          <li><a href="#">الرئيسية</a></li>
+          <li><a href="#">المهام</a></li>
+          <li><a href="#">المشاريع</a></li>
+          <li><a href="#">لوحة التحكم</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>الدعم</h3>
+        <ul>
+          <li><a href="#">من نحن</a></li>
+          <li><a href="#">سياسة الخصوصية</a></li>
+          <li><a href="#">الشروط والأحكام</a></li>
+          <li><a href="#">تواصل معنا</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>معلومات التواصل</h3>
+        <ul class="contact-info">
+          <li>البريد: support@taskflow.com</li>
+          <li>الهاتف: +966 5X XXX XXXX</li>
+          <li>ساعات العمل: 9:00 ص - 6:00 م</li>
+        </ul>
+
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Twitter">X</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 <span>TaskFlow</span> - جميع الحقوق محفوظة.
+      صُمم لتسهيل إدارة المهام وتحسين كفاءة العمل.
+    </div>
+  </footer>
+
+</body>
+</html>

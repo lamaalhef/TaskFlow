@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow Header</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: #fffafc;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    header {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("media/task.png") center/cover no-repeat;
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 230, 242, 0.82),
+        rgba(235, 226, 255, 0.78),
+        rgba(220, 242, 255, 0.74)
+      );
+      z-index: 1;
+    }
+
+    .logo,
+    nav,
+    .right,
+    .menu-toggle {
+      position: relative;
+      z-index: 2;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #5b3f86;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.45);
+    }
+
+    .logo span {
+      color: #7c6cf6;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4a4458;
+      font-weight: 700;
+      font-size: 15px;
+      transition: 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: -8px;
+      width: 0;
+      height: 3px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #7c6cf6, #53c8e8);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #7c6cf6;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .theme,
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.78);
+      font-size: 18px;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .theme:hover,
+    .menu-toggle:hover {
+      transform: rotate(10deg);
+      background: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 280px;
+      height: 100vh;
+      background: linear-gradient(180deg, #fff7fc, #f5efff, #eef8ff);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+      padding: 90px 24px 24px;
+      z-index: 2000;
+      transition: right 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu a {
+      text-decoration: none;
+      color: #4a4458;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 6px 14px rgba(124, 108, 246, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .mobile-menu a:hover {
+      background: #ffffff;
+      color: #7c6cf6;
+      transform: translateX(-4px);
+    }
+
+    .close-menu {
+      position: absolute;
+      top: 22px;
+      left: 20px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.85);
+      color: #5b3f86;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 40, 0.35);
+      backdrop-filter: blur(2px);
+      z-index: 1500;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    body.dark {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    body.dark header::after {
+      background: linear-gradient(
+        135deg,
+        rgba(25, 23, 45, 0.78),
+        rgba(29, 40, 64, 0.8),
+        rgba(18, 28, 48, 0.8)
+      );
+    }
+
+    body.dark .logo {
+      color: #f3e8ff;
+      text-shadow: none;
+    }
+
+    body.dark .logo span {
+      color: #c4b5fd;
+    }
+
+    body.dark nav a {
+      color: #e2e8f0;
+    }
+
+    body.dark nav a:hover {
+      color: #c4b5fd;
+    }
+
+    body.dark .theme,
+    body.dark .menu-toggle {
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+    }
+
+    body.dark .mobile-menu {
+      background: linear-gradient(180deg, #1b1830, #1b253b, #162033);
+    }
+
+    body.dark .mobile-menu a {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+    }
+
+    body.dark .mobile-menu a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #c4b5fd;
+    }
+
+    body.dark .close-menu {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        height: 90px;
+        padding: 0 20px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .right {
+        gap: 10px;
+      }
+
+      .logo {
+        font-size: 25px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        font-size: 22px;
+      }
+
+      .theme,
+      .menu-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .mobile-menu {
+        width: 250px;
+        padding: 85px 18px 20px;
+      }
+
+      .mobile-menu a {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Task<span>Flow</span></div>
+
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="tasks.html">المهام</a>
+      <a href="#">الإحصائيات</a>
+      <a href="#">حول</a>
+    </nav>
+
+    <div class="right">
+      <button class="theme" onclick="toggleTheme()" id="themeBtn">🌙</button>
+      <button class="menu-toggle" onclick="openMenu()">☰</button>
+    </div>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="close-menu" onclick="closeMenu()">×</button>
+    <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+    <a href="tasks.html" onclick="closeMenu()">المهام</a>
+    <a href="#" onclick="closeMenu()">الإحصائيات</a>
+    <a href="#" onclick="closeMenu()">حول</a>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+
+      const btn = document.getElementById("themeBtn");
+      if (document.body.classList.contains("dark")) {
+        btn.textContent = "☀";
+      } else {
+        btn.textContent = "🌙";
+      }
+    }
+
+    function openMenu() {
+      document.getElementById("mobileMenu").classList.add("active");
+      document.getElementById("overlay").classList.add("active");
+    }
+
+    function closeMenu() {
+      document.getElementById("mobileMenu").classList.remove("active");
+      document.getElementById("overlay").classList.remove("active");
+    }
+  </script>
+
+</body>
+</html>

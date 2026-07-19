@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdfbfb, #ebedff, #fff8fc);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    #header,
+    #footer {
+      width: 100%;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1250px;
+      margin: auto;
+      padding: 40px 0 60px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 520px;
+      border-radius: 32px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(92, 76, 160, 0.14);
+      background: #ffffff;
+      isolation: isolate;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 239, 247, 0.72),
+        rgba(236, 229, 255, 0.65),
+        rgba(220, 242, 255, 0.58)
+      );
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(1.5px);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 40px 28px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.82);
+      color: #7a5cc9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(124, 108, 246, 0.12);
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #6f56e9, #54bfe4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 20px;
+      line-height: 1.9;
+      color: #4f4a61;
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #53c8e8);
+      color: white;
+      box-shadow: 0 12px 24px rgba(124, 108, 246, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: #6b5ba6;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        min-height: 460px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        width: 92%;
+        padding: 24px 0 40px;
+      }
+
+      .hero {
+        min-height: 420px;
+        border-radius: 24px;
+      }
+
+      .hero-content {
+        padding: 32px 18px;
+      }
+
+      .hero h1 {
+        font-size: 31px;
+      }
+
+      .hero p {
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .hero-badge {
+        font-size: 13px;
+        padding: 9px 15px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        max-width: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="header"></div>
+
+  <main>
+    <section class="hero">
+      <video autoplay muted loop playsinline>
+        <source src="media/book.mp4" type="video/mp4" />
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+
+      <div class="hero-content">
+        <div class="hero-badge">إدارة ذكية للمهام اليومية</div>
+
+        <h1>نظمي مهامك بسهولة وابدئي يومك بإنتاجية أعلى</h1>
+
+        <p>
+          منصة عصرية تساعدك على تخطيط المهام، متابعة الإنجاز، وتنظيم وقتك
+          بأسلوب بسيط وواجهة أنيقة تمنحك تجربة أكثر راحة ووضوحًا.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="./tasks.html" class="btn-primary">ابدأ الآن</a>
+            
+          <a href="tasks.html" class="btn-secondary">استكشف المهام</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    fetch("header.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("header").innerHTML = data;
+      });
+
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("footer").innerHTML = data;
+      });
+  </script>
+
+</body>
+</html>
